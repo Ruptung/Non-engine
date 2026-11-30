@@ -12,6 +12,7 @@
 #include "Implements/Rules/ColliderRule.h"
 #include "Implements/Rules/CreatureRule.h"
 #include "Implements/Rules/PhysicsRule.h"
+#include "Implements/Rules/GameRules/BulletRule.h"
 
 class SampleScene : public IScene {
 private:
@@ -52,7 +53,7 @@ public:
         world.AddComponent(player, Renderable(TILE_ID(1) | TILE_LAYER(2) | TILE_PALETTE(0) | TILE_Y_IVRT));
         world.AddComponent(player, Collider());
         world.AddComponent(player, Physics());
-        world.AddComponent(player, PlayerMoveScript(player, world.GetStorage<Transform>(), world.GetStorage<Physics>(), world.GetStorage<Collider>(), &keys));
+        world.AddComponent(player, PlayerMoveScript(&world, player, world.GetStorage<Transform>(), world.GetStorage<Physics>(), world.GetStorage<Collider>(), &keys));
 
         Entity collider = world.CreateEntity();
         world.AddComponent(collider, Transform({5, 5}, {3, 3}));
@@ -71,6 +72,7 @@ public:
         auto &collider_rule =  AddRule<ColliderRule>(*world.GetStorage<Collider>(), *world.GetStorage<Transform>(), world);
         AddRule<PhysicsRule>(*world.GetStorage<Physics>(), *world.GetStorage<Transform>(), collider_rule, world_set, tile_set);
         AddRule<CreatureRule>(&world, *world.GetStorage<Creature>());
+        AddRule<BulletRule>(*world.GetStorage<Physics>(), *world.GetStorage<Bullet>());
 
         AddRender<TileObjectRender>(*tile_painter, *world.GetStorage<Renderable>(), *world.GetStorage<Transform>());
         AddRender<TileMapRenderer>(*tile_painter, screen_set, tile_set, world_set, *world.GetStorage<Transform>(), camera);

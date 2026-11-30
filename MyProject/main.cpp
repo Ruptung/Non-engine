@@ -100,14 +100,13 @@ int main() {
 
     // //loop
     while (running) {
+        keys.OnInteract = false;
+
         while (SDL_PollEvent(&event)) {
             for (IEventListener *listener: listeners)
                 listener->OnEvent(event);
 
             if (event.type == SDL_EVENT_QUIT || keys.exit) { running = false; }
-            if (keys.interact) {
-                //current_scene = std::make_unique<SampleScene>(screen_set, keys, tile_set);
-            }
         }
 
         current_scene->world.FlushStart();

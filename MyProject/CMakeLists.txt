@@ -35,6 +35,7 @@ add_executable(MyProject main.cpp
         Implements/Rules/CreatureRule.h
         Headers/Interfaces/IScene.h
         Implements/Scenes/SampleScene.h
+        Implements/Rules/GameRules/BulletRule.h
 )
 
 target_include_directories(MyProject PRIVATE

@@ -47,3 +47,14 @@ struct Creature {
     float Health;
     float HealthDelta;
 };
+
+struct Bullet {
+    Bullet(Vector2 vector, float damage)
+    : vector(vector),
+    damage(damage) {
+    }
+
+    Vector2 vector;
+
+    float damage;
+};

@@ -15,7 +15,7 @@ public:
 
     //TODO Compress booleans
 
-    bool interact   = false;
+    bool OnInteract = false;
     bool exit       = false;
 };
 
@@ -26,7 +26,10 @@ public:
     }
 
     void OnEvent(const SDL_Event &event) override {
-        if (event.type == SDL_EVENT_KEY_DOWN) {
+
+
+        if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+            printf("keyIn\n");
             switch (event.key.key) {
                 case SDLK_UP:
                     keys.axis.y = -1;
@@ -44,11 +47,12 @@ public:
                     keys.exit = true;
                     break;
                 case SDLK_E:
-                    keys.interact = true;
+                    keys.OnInteract = true;
                     break;
             }
         }
         if (event.type == SDL_EVENT_KEY_UP) {
+            printf("keyUp\n");
             switch (event.key.key) {
                 case SDLK_UP:
                     keys.axis.y = 0;
@@ -61,9 +65,6 @@ public:
                     break;
                 case SDLK_RIGHT:
                     keys.axis.x = 0;
-                    break;
-                case SDLK_E:
-                    keys.interact = false;
                     break;
             }
         }
