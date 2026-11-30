@@ -52,7 +52,12 @@ public:
         world.AddComponent(player, Renderable(TILE_ID(1) | TILE_LAYER(2) | TILE_PALETTE(0) | TILE_Y_IVRT));
         world.AddComponent(player, Collider());
         world.AddComponent(player, Physics());
-        world.AddComponent(player, PlayerMoveScript(player, world.GetStorage<Transform>(), world.GetStorage<Physics>(), &keys, world_set, tile_set));
+        world.AddComponent(player, PlayerMoveScript(player, world.GetStorage<Transform>(), world.GetStorage<Physics>(), world.GetStorage<Collider>(), &keys));
+
+        Entity collider = world.CreateEntity();
+        world.AddComponent(collider, Transform({5, 5}, {3, 3}));
+        world.AddComponent(collider, Renderable(TILE_ID(1) | TILE_LAYER(2) | TILE_PALETTE(1)));
+        world.AddComponent(collider, Collider());
 
         Entity Manager = world.CreateEntity();
         world.AddComponent(Manager, HordeBehavior(player, world.GetStorage<Transform>(), world.GetStorage<Physics>(), world.GetStorage<Zombie>()));

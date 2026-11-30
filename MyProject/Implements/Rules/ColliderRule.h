@@ -63,6 +63,36 @@ public:
 
         return false;
     }
+
+    static Entity RayCastAxis(Storage<Collider> &colliders, Storage<Transform> &transforms, Transform &origin, Vector2Int direction) {
+        auto& dense_collider = colliders.All();
+        auto& owner_collider = colliders.Owners();
+
+        for (size_t object_idx = 0; object_idx < dense_collider.size(); object_idx++) {
+            Entity object = owner_collider[object_idx];
+            Transform &t = *transforms.Get(object);
+
+            if (&t == &origin) {
+                continue;
+            }
+
+            Vector2 lookVector = t.position - origin.position;
+
+
+            if (lookVector.dot(direction) >= 0 &&
+                (
+                (direction.y &&
+                    (t.position.x <= origin.position.x + t.extend.x && origin.position.x <= t.position.x + t.extend.x+1))
+                ||
+                (direction.x &&
+                    (t.position.y <= origin.position.y + t.extend.y && origin.position.y <= t.position.y + t.extend.y+1))
+                )) {
+                return object;
+            }
+        }
+
+        return NO_ENTITY;
+    }
 private:
     bool CheckBoxCollide(const Transform &object, const Transform &target, int offset) {
         Vector2Int object_pos = object.position;

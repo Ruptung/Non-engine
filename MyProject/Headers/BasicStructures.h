@@ -26,6 +26,9 @@ public:
     float magnitude() const {
         return std::sqrt(x * x + y * y);
     }
+    float dot(const Vector2 &other) const {
+        return x * other.x + y * other.y;
+    }
 
     // Basic operation
     // Addition logic
@@ -74,6 +77,9 @@ public:
     }
     static Vector2Int one() {
         return  {1, 1};
+    }
+    Vector2Int transpose() const {
+        return {y, x};
     }
 
     // Basic operation

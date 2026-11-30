@@ -106,7 +106,7 @@ int main() {
 
             if (event.type == SDL_EVENT_QUIT || keys.exit) { running = false; }
             if (keys.interact) {
-                current_scene = std::make_unique<SampleScene>(screen_set, keys, tile_set);
+                //current_scene = std::make_unique<SampleScene>(screen_set, keys, tile_set);
             }
         }
 

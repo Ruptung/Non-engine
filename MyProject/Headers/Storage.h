@@ -7,6 +7,10 @@
 struct Entity {
     uint16_t id;
     uint8_t gen;
+
+    bool operator== (Entity e) const{
+        return (id == e.id) && (gen == e.gen);
+    }
 };
 
 constexpr Entity NO_ENTITY = {UINT16_MAX, 0};   // "엔티티 없음"
